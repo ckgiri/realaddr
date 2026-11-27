@@ -1,0 +1,108 @@
+{
+  "name": "realaddr",
+  "version": "1.0.0",
+  "description": "Get the real client IP address in Next.js, Hono, Bun, Deno, Cloudflare Workers, Express and Node.js. Secure by default: forwarding headers are only believed from proxies you trust. A modern, typed alternative to request-ip.",
+  "keywords": [
+    "ip",
+    "client-ip",
+    "request-ip",
+    "ip-address",
+    "real-ip",
+    "remote-address",
+    "x-forwarded-for",
+    "forwarded",
+    "trust-proxy",
+    "proxy",
+    "spoofing",
+    "cidr",
+    "nextjs",
+    "hono",
+    "express",
+    "bun",
+    "deno",
+    "cloudflare-workers",
+    "vercel",
+    "edge"
+  ],
+  "license": "MIT",
+  "author": "CK Giri <ckgdev@gmail.com>",
+  "funding": "https://github.com/ckgiri/realaddr?sponsor=1",
+  "homepage": "https://github.com/ckgiri/realaddr",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/realaddr.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ckgiri/realaddr/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./express": {
+      "import": {
+        "types": "./dist/express.d.ts",
+        "default": "./dist/express.js"
+      },
+      "require": {
+        "types": "./dist/express.d.cts",
+        "default": "./dist/express.cjs"
+      }
+    },
+    "./hono": {
+      "import": {
+        "types": "./dist/hono.d.ts",
+        "default": "./dist/hono.js"
+      },
+      "require": {
+        "types": "./dist/hono.d.cts",
+        "default": "./dist/hono.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^20.14.0",
+    "express": "^5.3.0",
+    "hono": "^4.13.23",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "typesVersions": {
+    "*": {
+      "express": [
+        "./dist/express.d.ts"
+      ],
+      "hono": [
+        "./dist/hono.d.ts"
+      ]
+    }
+  }
+}
